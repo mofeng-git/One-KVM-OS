@@ -14,7 +14,7 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
  dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3567-evb2-lp4x-v10.dtb
 --- /dev/null
 +++ b/arch/arm64/boot/dts/rockchip/rk3566-onethingcloud-oec.dts
-@@ -0,0 +1,3472 @@
+@@ -0,0 +1,3477 @@
 +/dts-v1/;
 +
 +/ {
@@ -566,7 +566,7 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		clocks = <0x1e 0x0d 0x1e 0x30>;
 +		clock-names = "pwm", "pclk";
 +		pinctrl-0 = <0x23>;
-+		pinctrl-names = "default";
++		pinctrl-names = "active";
 +		#pwm-cells = <0x03>;
 +		status = "okay";
 +		phandle = <0xbb>;
@@ -578,7 +578,7 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		clocks = <0x1e 0x0d 0x1e 0x30>;
 +		clock-names = "pwm", "pclk";
 +		pinctrl-0 = <0x24>;
-+		pinctrl-names = "default";
++		pinctrl-names = "active";
 +		#pwm-cells = <0x03>;
 +		status = "okay";
 +		phandle = <0xbc>;
@@ -730,6 +730,7 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		resets = <0x12 0x126 0x12 0x124 0x12 0x125>;
 +		reset-names = "core", "axi", "ahb";
 +		power-domains = <0x14 0x0a>;
++		status = "disabled";
 +	};
 +
 +	iommu@fdee0800 {
@@ -1932,11 +1933,11 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		compatible = "rockchip,rk3568-naneng-combphy";
 +		reg = <0x00 0xfe830000 0x00 0x100>;
 +		clocks = <0x1e 0x22 0x12 0x17d 0x12 0x7f>;
-+		clock-names = "ref", "apb", "pipe";
++		clock-names = "refclk", "apbclk", "pipe_clk";
 +		assigned-clocks = <0x1e 0x22>;
 +		assigned-clock-rates = <0x5f5e100>;
-+		resets = <0x12 0x1c7>;
-+		reset-names = "phy";
++		resets = <0x12 0x1c6 0x12 0x1c7>;
++		reset-names = "combphy-apb", "combphy";
 +		rockchip,pipe-grf = <0xa1>;
 +		rockchip,pipe-phy-grf = <0xa2>;
 +		#phy-cells = <0x01>;
@@ -1948,11 +1949,11 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		compatible = "rockchip,rk3568-naneng-combphy";
 +		reg = <0x00 0xfe840000 0x00 0x100>;
 +		clocks = <0x1e 0x25 0x12 0x17e 0x12 0x7f>;
-+		clock-names = "ref", "apb", "pipe";
++		clock-names = "refclk", "apbclk", "pipe_clk";
 +		assigned-clocks = <0x1e 0x25>;
 +		assigned-clock-rates = <0x5f5e100>;
-+		resets = <0x12 0x1c9>;
-+		reset-names = "phy";
++		resets = <0x12 0x1c8 0x12 0x1c9>;
++		reset-names = "combphy-apb", "combphy";
 +		rockchip,pipe-grf = <0xa1>;
 +		rockchip,pipe-phy-grf = <0xa3>;
 +		#phy-cells = <0x01>;
@@ -3216,11 +3217,13 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		rockchip,resetgroup-node = <0x03>;
 +		power-domains = <0x14 0x0e>;
 +		status = "okay";
++		operating-points-v2 = <0xcf>;
 +		venc-supply = <0xc2>;
 +	};
 +
 +	rkvenc-opp-table {
 +		compatible = "operating-points-v2";
++		phandle = <0xcf>;
 +		nvmem-cells = <0xc3>;
 +		nvmem-cell-names = "pvtm";
 +		rockchip,pvtm-voltage-sel = <0x00 0x14820 0x00 0x14821 0x16378 0x01 0x16379 0x186a0 0x02>;
@@ -3274,6 +3277,7 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +		assigned-clock-rates = <0x179a7b00 0x179a7b00 0x179a7b00 0x23c34600>;
 +		reset-names = "video_a", "video_h", "video_cabac", "video_core", "video_hevc_cabac";
 +		power-domains = <0x14 0x0d>;
++		operating-points-v2 = <0xd0>;
 +		vdec-supply = <0xc2>;
 +		iommus = <0xc4>;
 +		rockchip,srv = <0xbd>;
@@ -3289,6 +3293,7 @@ Preserve the OEC board tree and dedicated host/peripheral roles used by One-KVM 
 +
 +	rkvdec-opp-table {
 +		compatible = "operating-points-v2";
++		phandle = <0xd0>;
 +		nvmem-cells = <0xc6 0xc3>;
 +		nvmem-cell-names = "leakage", "pvtm";
 +		rockchip,leakage-voltage-sel = <0x01 0x50 0x00 0x51 0xfe 0x01>;
